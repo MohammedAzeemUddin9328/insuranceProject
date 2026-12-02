@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Insurance AI — Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ========== FULL-PAGE AUTH VIEWS (no dashboard behind) ========== -->
+    <div id="auth-view" class="auth-view">
+      <!-- LOGIN PAGE -->
+      <section id="login-page" class="auth-page">
+        <div class="auth-card">
+          <div class="auth-brand">
+            <div class="brand-mark-lg">H</div>
+            <div>
+              <p class="eyebrow">Health Insurance AI</p>
+              <h1>Welcome Back</h1>
+              <p class="subtitle">Sign in to continue to your insurance intelligence dashboard.</p>
+            </div>
+          </div>
+
+          <form id="login-form" class="stacked-form" novalidate>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" placeholder="user@example.com" required autocomplete="email" />
+              <span class="field-error" id="login-email-error"></span>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="password-wrap">
+                <input id="login-password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password" />
+                <button type="button" class="show-password-btn" data-toggle="login-password" aria-label="Show password">Show</button>
+              </div>
+              <span class="field-error" id="login-password-error"></span>
+            </div>
+            <div id="login-error" class="message-box error"></div>
+            <button id="login-btn" class="primary-btn full-width" type="submit">
+              <span class="btn-text">Login</span>
+              <span class="btn-spinner hidden"></span>
+            </button>
+          </form>
+
+          <p class="auth-switch">Don't have an account? <a href="/register" data-link>Register</a></p>
+          <p class="auth-disclaimer">Predictions are decision-support estimates and not actual underwriting decisions.</p>
+        </div>
+      </section>
+
+      <!-- REGISTER PAGE -->
+      <section id="register-page" class="auth-page hidden">
+        <div class="auth-card">
+          <div class="auth-brand">
+            <div class="brand-mark-lg">H</div>
+            <div>
+              <p class="eyebrow">Health Insurance AI</p>
+              <h1>Create Account</h1>
+              <p class="subtitle">Join the insurance intelligence platform.</p>
+            </div>
+          </div>
+
+          <form id="register-form" class="stacked-form" novalidate>
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" name="name" type="text" placeholder="Jane Doe" required autocomplete="name" />
+              <span class="field-error" id="reg-name-error"></span>
+            </div>
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" name="email" type="email" placeholder="user@example.com" required autocomplete="email" />
+              <span class="field-error" id="reg-email-error"></span>
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="password-wrap">
+                <input id="reg-password" name="password" type="password" placeholder="Min 8 characters" required autocomplete="new-password" />
+                <button type="button" class="show-password-btn" data-toggle="reg-password" aria-label="Show password">Show</button>
+              </div>
+              <span class="field-error" id="reg-password-error"></span>
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Confirm Password</label>
+              <div class="password-wrap">
+                <input id="reg-confirm" name="confirm" type="password" placeholder="Repeat password" required autocomplete="new-password" />
+                <button type="button" class="show-password-btn" data-toggle="reg-confirm" aria-label="Show password">Show</button>
+              </div>
+              <span class="field-error" id="reg-confirm-error"></span>
+            </div>
+            <div class="field">
+              <label for="reg-role">Role (demo)</label>
+              <select id="reg-role" name="role">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div id="register-error" class="message-box error"></div>
+            <div id="register-success" class="message-box success"></div>
+            <button id="register-btn" class="primary-btn full-width" type="submit">
+              <span class="btn-text">Register</span>
+              <span class="btn-spinner hidden"></span>
+            </button>
+          </form>
+
+          <p class="auth-switch">Already have an account? <a href="/login" data-link>Login</a></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== PROTECTED APP SHELL (hidden until authenticated) ========== -->
+    <div id="app-view" class="dashboard-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">H</div>
+          <div>
+            <p class="eyebrow">AI platform</p>
+            <h2>Health Insurance AI</h2>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <a class="nav-item" href="/dashboard" data-link data-route="dashboard">Dashboard</a>
+          <a class="nav-item" href="/quotes" data-link data-route="quotes">Quotes</a>
+          <a class="nav-item" href="/claims" data-link data-route="claims">Claims</a>
+          <a class="nav-item admin-only hidden" href="/admin" data-link data-route="admin" id="nav-admin">Admin</a>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="tiny-label">Account</p>
+          <div class="user-chip" id="user-chip">Not signed in</div>
+          <button id="logout-btn" class="ghost-btn full-width" type="button" style="margin-top:12px;">Logout</button>
+        </div>
+      </aside>
+
+      <main class="content-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Operations dashboard</p>
+            <h1>Insurance intelligence hub</h1>
+          </div>
+          <span class="status-pill">Live</span>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="page-dashboard" class="page hidden">
+          <div class="summary-grid">
+            <article class="stat-card accent-blue">
+              <span class="stat-label">Latest premium</span>
+              <strong id="summary-premium">$0.00</strong>
+              <small>model estimate</small>
+            </article>
+            <article class="stat-card accent-green">
+              <span class="stat-label">Risk score</span>
+              <strong id="summary-risk">0.00</strong>
+              <small>current profile</small>
+            </article>
+            <article class="stat-card accent-gold">
+              <span class="stat-label">Claims</span>
+              <strong id="summary-claims">0</strong>
+              <small>submitted</small>
+            </article>
+            <article class="stat-card accent-purple">
+              <span class="stat-label">Approval rate</span>
+              <strong id="summary-approval">0%</strong>
+              <small>admin reviews</small>
+            </article>
+          </div>
+          <div class="panel" style="margin-top:20px;">
+            <h3>Welcome to your dashboard</h3>
+            <p class="muted">Use Quotes to generate a premium estimate, Claims to submit and track, and Admin (if authorized) to review claims.</p>
+            <p class="muted" style="margin-top:8px; font-size:0.85rem; border-left:3px solid #3b82f6; padding-left:10px;">Disclaimer: Predictions are decision-support estimates and not actual insurance underwriting decisions.</p>
+          </div>
+        </section>
+
+        <!-- QUOTES PAGE -->
+        <section id="page-quotes" class="page hidden">
+          <div class="panel">
+            <div class="panel-header"><h3>Premium quote</h3></div>
+            <form id="quote-form" class="stacked-form">
+              <div class="field-row">
+                <div class="field"><label for="age">Age</label><input id="age" type="number" min="18" max="100" value="35" required /></div>
+                <div class="field"><label for="children">Children</label><input id="children" type="number" min="0" max="10" value="2" required /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="sex">Sex</label><select id="sex"><option value="female">Female</option><option value="male">Male</option></select></div>
+                <div class="field"><label for="smoker">Smoker</label><select id="smoker"><option value="false">No</option><option value="true">Yes</option></select></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="bmi">BMI</label><input id="bmi" type="number" min="10" max="60" step="0.1" value="28.5" required /></div>
+                <div class="field"><label for="region">Region</label><select id="region"><option value="southwest">Southwest</option><option value="southeast">Southeast</option><option value="northwest">Northwest</option><option value="northeast">Northeast</option></select></div>
+              </div>
+              <button class="primary-btn" type="submit" id="quote-btn"><span class="btn-text">Generate Quote</span><span class="btn-spinner hidden"></span></button>
+            </form>
+            <div id="quote-result" class="result-card hidden">
+              <h4>Latest result</h4>
+              <p><strong>Premium:</strong> <span id="premium-result">-</span></p>
+              <p><strong>Risk score:</strong> <span id="risk-result">-</span></p>
+              <p><strong>Note:</strong> <span id="explanation-result">-</span></p>
+            </div>
+            <div id="quote-error" class="message-box error"></div>
+          </div>
+        </section>
+
+        <!-- CLAIMS PAGE -->
+        <section id="page-claims" class="page hidden">
+          <div class="panel">
+            <div class="panel-header"><h3>Claims</h3></div>
+            <form id="claim-form" class="stacked-form">
+              <div class="field"><label for="claim-type">Claim Type</label><select id="claim-type"><option value="hospitalization">Hospitalization</option><option value="surgery">Surgery</option><option value="dental">Dental</option><option value="other">Other</option></select></div>
+              <div class="field"><label for="claim-amount">Amount</label><input id="claim-amount" type="number" min="0" step="0.01" value="1200" required /></div>
+              <div class="field"><label for="claim-description">Description</label><textarea id="claim-description" rows="3" placeholder="Brief summary of the claim"></textarea></div>
+              <button class="primary-btn" type="submit" id="claim-submit-btn"><span class="btn-text">Submit Claim</span><span class="btn-spinner hidden"></span></button>
+            </form>
+            <div id="claim-message" class="message-box"></div>
+            <div id="claims-list" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ADMIN PAGE -->
+        <section id="page-admin" class="page hidden">
+          <div class="panel">
+            <div class="panel-header"><h3>Admin — Claims review</h3><button class="secondary-btn" id="load-admin-claims" type="button">Refresh</button></div>
+            <div class="summary-grid" style="margin-bottom:16px;">
+              <article class="stat-card accent-blue" style="min-height:100px;"><span class="stat-label">Total claims</span><strong id="admin-total">0</strong></article>
+              <article class="stat-card accent-green" style="min-height:100px;"><span class="stat-label">Pending</span><strong id="admin-pending">0</strong></article>
+              <article class="stat-card accent-gold" style="min-height:100px;"><span class="stat-label">Approved</span><strong id="admin-approved">0</strong></article>
+              <article class="stat-card accent-purple" style="min-height:100px;"><span class="stat-label">Approval rate</span><strong id="admin-rate">0%</strong></article>
+            </div>
+            <div id="admin-claims-list" class="list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

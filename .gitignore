@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# Models / artifacts (keep .gitkeep but ignore pkl)
+backend/artifacts/*.pkl
+backend/artifacts/*.joblib
+
+# Data (synthetic data may be committed if small, but ignore raw private)
+backend/data/raw/*.csv
+backend/data/processed/*.csv
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.next/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker
+.dockerignore
