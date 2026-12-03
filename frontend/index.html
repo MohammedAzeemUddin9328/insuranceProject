@@ -119,7 +119,9 @@
 
         <nav class="nav-menu">
           <a class="nav-item" href="/dashboard" data-link data-route="dashboard">Dashboard</a>
-          <a class="nav-item" href="/quotes" data-link data-route="quotes">Quotes</a>
+          <a class="nav-item" href="/quotes" data-link data-route="quotes">Quotes &amp; Assessment</a>
+          <a class="nav-item" href="/simulator" data-link data-route="simulator">What-If &amp; Optimizer</a>
+          <a class="nav-item" href="/cohorts" data-link data-route="cohorts">Cohorts &amp; Risk Pool</a>
           <a class="nav-item" href="/claims" data-link data-route="claims">Claims</a>
           <a class="nav-item admin-only hidden" href="/admin" data-link data-route="admin" id="nav-admin">Admin</a>
         </nav>
@@ -134,10 +136,10 @@
       <main class="content-area">
         <header class="topbar">
           <div>
-            <p class="eyebrow">Operations dashboard</p>
+            <p class="eyebrow">Operations &amp; Actuarial Intelligence</p>
             <h1>Insurance intelligence hub</h1>
           </div>
-          <span class="status-pill">Live</span>
+          <span class="status-pill">RF + XGBoost + SHAP Live</span>
         </header>
 
         <!-- DASHBOARD PAGE -->
@@ -146,12 +148,12 @@
             <article class="stat-card accent-blue">
               <span class="stat-label">Latest premium</span>
               <strong id="summary-premium">$0.00</strong>
-              <small>model estimate</small>
+              <small id="summary-plan-tier">risk-adjusted estimate</small>
             </article>
             <article class="stat-card accent-green">
               <span class="stat-label">Risk score</span>
               <strong id="summary-risk">0.00</strong>
-              <small>current profile</small>
+              <small id="summary-risk-tier">tier: pending</small>
             </article>
             <article class="stat-card accent-gold">
               <span class="stat-label">Claims</span>
@@ -164,39 +166,215 @@
               <small>admin reviews</small>
             </article>
           </div>
-          <div class="panel" style="margin-top:20px;">
-            <h3>Welcome to your dashboard</h3>
-            <p class="muted">Use Quotes to generate a premium estimate, Claims to submit and track, and Admin (if authorized) to review claims.</p>
-            <p class="muted" style="margin-top:8px; font-size:0.85rem; border-left:3px solid #3b82f6; padding-left:10px;">Disclaimer: Predictions are decision-support estimates and not actual insurance underwriting decisions.</p>
+
+          <div class="two-col-grid" style="margin-top:20px;">
+            <div class="panel">
+              <h3>Connected AI Pipeline</h3>
+              <p class="muted">Health-Risk Assessment (RF + XGBoost) &rarr; Peer Cohort Clustering (K-Means) &rarr; Clinical Anomaly Detection (Isolation Forest) &rarr; Risk-Adjusted Premium Recommendation &amp; SHAP Explainability.</p>
+              <div class="quick-links-row" style="margin-top:14px;">
+                <a class="primary-btn" href="/quotes" data-link>Run Clinical Assessment</a>
+                <a class="secondary-btn" href="/simulator" data-link>Open What-If &amp; Optimizer</a>
+                <a class="secondary-btn" href="/cohorts" data-link>Explore Risk Pools</a>
+              </div>
+              <p class="muted" style="margin-top:14px; font-size:0.85rem; border-left:3px solid #3b82f6; padding-left:10px;">Disclaimer: Predictions are decision-support estimates and not actual insurance underwriting decisions.</p>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h3>Recent Assessments</h3></div>
+              <div id="dashboard-quote-history" class="list">
+                <div class="list-item"><span class="muted">No assessments yet. Run one in Quotes &amp; Assessment.</span></div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- QUOTES PAGE -->
+        <!-- QUOTES & CLINICAL ASSESSMENT PAGE -->
         <section id="page-quotes" class="page hidden">
           <div class="panel">
-            <div class="panel-header"><h3>Premium quote</h3></div>
+            <div class="panel-header">
+              <div>
+                <h3>Clinical Health Assessment &amp; Premium Quote</h3>
+                <p class="muted" style="margin:4px 0 0; font-size:0.88rem;">Combines demographics, lifestyle, and EHR clinical biomarkers into a connected risk &rarr; cohort &rarr; ensemble prediction pipeline.</p>
+              </div>
+              <div class="preset-bar">
+                <button type="button" class="secondary-btn preset-btn" data-preset="healthy">Healthy Preset</button>
+                <button type="button" class="secondary-btn preset-btn" data-preset="prediabetic">Prediabetic + HTN</button>
+                <button type="button" class="secondary-btn preset-btn" data-preset="highrisk">High-Risk Smoker</button>
+              </div>
+            </div>
+
             <form id="quote-form" class="stacked-form">
-              <div class="field-row">
+              <div class="form-section-title">Demographics &amp; Lifestyle</div>
+              <div class="field-row-3">
                 <div class="field"><label for="age">Age</label><input id="age" type="number" min="18" max="100" value="35" required /></div>
-                <div class="field"><label for="children">Children</label><input id="children" type="number" min="0" max="10" value="2" required /></div>
-              </div>
-              <div class="field-row">
                 <div class="field"><label for="sex">Sex</label><select id="sex"><option value="female">Female</option><option value="male">Male</option></select></div>
-                <div class="field"><label for="smoker">Smoker</label><select id="smoker"><option value="false">No</option><option value="true">Yes</option></select></div>
+                <div class="field"><label for="bmi">BMI (kg/m&sup2;)</label><input id="bmi" type="number" min="10" max="60" step="0.1" value="26.5" required /></div>
               </div>
-              <div class="field-row">
-                <div class="field"><label for="bmi">BMI</label><input id="bmi" type="number" min="10" max="60" step="0.1" value="28.5" required /></div>
+              <div class="field-row-3">
+                <div class="field"><label for="children">Dependents / Children</label><input id="children" type="number" min="0" max="10" value="1" required /></div>
+                <div class="field"><label for="smoker">Smoker</label><select id="smoker"><option value="false">No</option><option value="true">Yes</option></select></div>
                 <div class="field"><label for="region">Region</label><select id="region"><option value="southwest">Southwest</option><option value="southeast">Southeast</option><option value="northwest">Northwest</option><option value="northeast">Northeast</option></select></div>
               </div>
-              <button class="primary-btn" type="submit" id="quote-btn"><span class="btn-text">Generate Quote</span><span class="btn-spinner hidden"></span></button>
+              <div class="field-row-3">
+                <div class="field">
+                  <label for="physical-activity">Physical Activity</label>
+                  <select id="physical-activity">
+                    <option value="active">Active (150+ min/wk)</option>
+                    <option value="moderate" selected>Moderate</option>
+                    <option value="sedentary">Sedentary</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="alcohol-use">Alcohol Use</label>
+                  <select id="alcohol-use">
+                    <option value="none" selected>None / Minimal</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="heavy">Heavy</option>
+                  </select>
+                </div>
+                <div class="field"><label for="chronic-conditions">Chronic Conditions</label><input id="chronic-conditions" type="number" min="0" max="10" value="0" required /></div>
+              </div>
+
+              <div class="form-section-title">Clinical &amp; EHR Biomarkers</div>
+              <div class="field-row-3">
+                <div class="field"><label for="systolic-bp">Systolic BP (mmHg)</label><input id="systolic-bp" type="number" min="80" max="240" step="1" value="120" required /></div>
+                <div class="field"><label for="diastolic-bp">Diastolic BP (mmHg)</label><input id="diastolic-bp" type="number" min="45" max="150" step="1" value="80" required /></div>
+                <div class="field"><label for="fasting-glucose">Fasting Glucose (mg/dL)</label><input id="fasting-glucose" type="number" min="50" max="400" step="1" value="95" required /></div>
+              </div>
+              <div class="field-row-3">
+                <div class="field"><label for="hba1c">HbA1c (%)</label><input id="hba1c" type="number" min="3.5" max="15" step="0.1" value="5.4" required /></div>
+                <div class="field"><label for="cholesterol">Total Cholesterol (mg/dL)</label><input id="cholesterol" type="number" min="80" max="450" step="1" value="185" required /></div>
+                <div class="field"><label for="triglycerides">Triglycerides (mg/dL)</label><input id="triglycerides" type="number" min="30" max="700" step="1" value="130" required /></div>
+              </div>
+
+              <button class="primary-btn" type="submit" id="quote-btn"><span class="btn-text">Generate Connected Assessment &amp; Quote</span><span class="btn-spinner hidden"></span></button>
             </form>
-            <div id="quote-result" class="result-card hidden">
-              <h4>Latest result</h4>
-              <p><strong>Premium:</strong> <span id="premium-result">-</span></p>
-              <p><strong>Risk score:</strong> <span id="risk-result">-</span></p>
-              <p><strong>Note:</strong> <span id="explanation-result">-</span></p>
-            </div>
+
             <div id="quote-error" class="message-box error"></div>
+
+            <div id="quote-result" class="assessment-results hidden">
+              <!-- Top KPI cards -->
+              <div class="result-kpi-grid">
+                <div class="kpi-box">
+                  <span class="stat-label">Recommended Annual Premium</span>
+                  <strong id="premium-result">-</strong>
+                  <small id="monthly-result">-</small>
+                </div>
+                <div class="kpi-box">
+                  <span class="stat-label">Assessed Clinical Risk</span>
+                  <strong id="risk-result">-</strong>
+                  <small id="risk-tier-result">-</small>
+                </div>
+                <div class="kpi-box">
+                  <span class="stat-label">Peer Cohort</span>
+                  <strong id="cohort-name-result" style="font-size:1.05rem;">-</strong>
+                  <small id="cohort-bench-result">-</small>
+                </div>
+                <div class="kpi-box">
+                  <span class="stat-label">Recommended Plan</span>
+                  <strong id="plan-tier-result" style="font-size:1.05rem;">-</strong>
+                  <small id="confidence-result">-</small>
+                </div>
+              </div>
+
+              <!-- Anomaly & Clinical Flags -->
+              <div id="anomaly-banner" class="info-banner"></div>
+              <div id="clinical-flags-box" class="tag-list"></div>
+
+              <!-- Model Comparison (RF vs XGBoost) -->
+              <div class="subpanel">
+                <h4>Model Ensemble Breakdown (Random Forest + XGBoost)</h4>
+                <div id="model-comparison-grid" class="model-comp-grid"></div>
+              </div>
+
+              <!-- SHAP Explainability -->
+              <div class="subpanel">
+                <h4>Explainable AI — SHAP Cost Contributions</h4>
+                <p id="explanation-result" class="muted"></p>
+                <div id="shap-chart" class="shap-chart"></div>
+              </div>
+
+              <!-- Sensitivity Analysis -->
+              <div class="subpanel">
+                <h4>Premium Sensitivity Analysis (Controllable Parameter Swings)</h4>
+                <div id="sensitivity-chart" class="sensitivity-grid"></div>
+              </div>
+
+              <!-- Scientific Evidence Layer -->
+              <div class="subpanel">
+                <h4>Scientific Evidence &amp; Clinical Guidelines</h4>
+                <div id="scientific-evidence-list" class="evidence-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHAT-IF & REVERSE OPTIMIZER PAGE -->
+        <section id="page-simulator" class="page hidden">
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header"><h3>Conversational What-If &amp; Multi-Scenario Simulator</h3></div>
+              <p class="muted" style="font-size:0.9rem;">Describe changes in plain English or pick preset interventions to compare against your current baseline profile.</p>
+              <form id="whatif-form" class="stacked-form">
+                <div class="field">
+                  <label for="whatif-prompt">Conversational Goal Prompt</label>
+                  <input id="whatif-prompt" type="text" placeholder="e.g., What if I quit smoking, lower BMI to 24, and become active?" />
+                </div>
+                <div class="checkbox-grid">
+                  <label class="check-pill"><input type="checkbox" id="sc-quit-smoke" /> Quit Smoking</label>
+                  <label class="check-pill"><input type="checkbox" id="sc-bmi-24" /> Healthy BMI (24.0)</label>
+                  <label class="check-pill"><input type="checkbox" id="sc-active" /> Active Lifestyle</label>
+                  <label class="check-pill"><input type="checkbox" id="sc-bp-ctrl" /> Control BP (118/78)</label>
+                  <label class="check-pill"><input type="checkbox" id="sc-a1c-ctrl" /> Lower HbA1c (5.4%)</label>
+                </div>
+                <button class="primary-btn" type="submit" id="whatif-btn"><span class="btn-text">Run What-If Simulation</span><span class="btn-spinner hidden"></span></button>
+              </form>
+              <div id="whatif-error" class="message-box error"></div>
+              <div id="whatif-results" class="list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><h3>Reverse Premium Optimization</h3></div>
+              <p class="muted" style="font-size:0.9rem;">Enter a target annual premium. The optimizer searches controllable lifestyle and clinical levers while keeping age, sex, children, and region fixed.</p>
+              <form id="reverse-opt-form" class="stacked-form">
+                <div class="field">
+                  <label for="target-premium">Target Annual Premium ($)</label>
+                  <input id="target-premium" type="number" min="500" max="100000" step="50" value="3500" required />
+                </div>
+                <button class="primary-btn" type="submit" id="reverse-opt-btn"><span class="btn-text">Optimize Controllable Factors</span><span class="btn-spinner hidden"></span></button>
+              </form>
+              <div id="reverse-opt-error" class="message-box error"></div>
+              <div id="reverse-opt-results" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COHORTS & RISK POOL PAGE -->
+        <section id="page-cohorts" class="page hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Discovered Health-Risk Cohorts (K-Means Clustering)</h3>
+              <button class="secondary-btn" id="refresh-cohorts-btn" type="button">Refresh Cohorts</button>
+            </div>
+            <div id="cohorts-grid" class="cohorts-grid"></div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <div class="panel-header"><h3>Cohort Risk-Pool Simulator</h3></div>
+            <p class="muted" style="font-size:0.9rem;">Simulate population-level claims, premiums, loss ratio, and wellness program impact across cohorts.</p>
+            <form id="pool-sim-form" class="stacked-form">
+              <div class="field-row-3">
+                <div class="field"><label for="pool-size">Pool Size (Members)</label><input id="pool-size" type="number" min="100" max="10000" step="100" value="1000" /></div>
+                <div class="field"><label for="pool-smoker-rate">Smoker Share (0 - 0.80)</label><input id="pool-smoker-rate" type="number" min="0" max="0.8" step="0.05" value="0.20" /></div>
+                <div class="field"><label for="pool-sedentary-rate">Sedentary Share (0 - 0.90)</label><input id="pool-sedentary-rate" type="number" min="0" max="0.9" step="0.05" value="0.32" /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="pool-adoption">Wellness Adoption Rate (0 - 1.0)</label><input id="pool-adoption" type="number" min="0" max="1" step="0.05" value="0.40" /></div>
+                <div class="field"><label for="pool-loading">Expense Loading (0 - 0.50)</label><input id="pool-loading" type="number" min="0" max="0.5" step="0.05" value="0.15" /></div>
+              </div>
+              <button class="primary-btn" type="submit" id="pool-sim-btn"><span class="btn-text">Simulate Risk Pool</span><span class="btn-spinner hidden"></span></button>
+            </form>
+            <div id="pool-sim-error" class="message-box error"></div>
+            <div id="pool-sim-results" style="margin-top:16px;"></div>
           </div>
         </section>
 

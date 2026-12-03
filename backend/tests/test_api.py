@@ -1,8 +1,24 @@
+import uuid
+
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app)
+
+
+def _auth_headers():
+    email = f"api-user-{uuid.uuid4().hex[:8]}@example.com"
+    res = client.post(
+        "/api/v1/auth/register",
+        json={
+            "name": "API Test User",
+            "email": email,
+            "password": "StrongPass123!",
+        },
+    )
+    assert res.status_code == 200, res.text
+    return {"Authorization": f"Bearer {res.json()['token']}"}
 
 
 def test_health_and_root_endpoints():
@@ -18,6 +34,7 @@ def test_health_and_root_endpoints():
 
 
 def test_predict_quote_endpoint():
+    headers = _auth_headers()
     payload = {
         "age": 35,
         "sex": "female",
@@ -27,10 +44,13 @@ def test_predict_quote_endpoint():
         "region": "southwest",
     }
 
-    response = client.post("/api/v1/predict/quote", json=payload)
+    response = client.post("/api/v1/predict/quote", headers=headers, json=payload)
     assert response.status_code == 200, response.text
     data = response.json()
     assert data["status"] == "success"
-    assert "premium_estimate" in data
-    assert "risk_score" in data
     assert data["premium_estimate"] > 0
+    assert 0.0 <= data["risk_score"] <= 1.0
+    assert data["rf_premium_estimate"] > 0
+    assert data["xgb_premium_estimate"] > 0
+    assert "cohort_name" in data["cohort"]
+    assert "contributions" in data["shap_explainability"]

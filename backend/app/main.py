@@ -54,6 +54,7 @@ def root():
 from app.api import admin, auth, claims, predictions, users
 
 app.include_router(predictions.router)
+app.include_router(predictions.compat_router)
 app.include_router(users.router)
 app.include_router(claims.router)
 app.include_router(admin.router)
